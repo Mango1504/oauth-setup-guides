@@ -30,8 +30,23 @@ Started: 5 Dec 2026 (Rishabh green-lit). Nothing submitted to Composio — Risha
 - Stage 3 UI done: library with search + difficulty filter, shareable guide pages (SSG), evidence badges, agent/human split panels, blockers, "what we could not verify" section.
 - Stage 4 pipeline validated against a local fixture docs page (endpoints, scopes, redirect, review, rate-limit signals all extracted correctly). Real-world fetch test from this sandbox is unreliable — the egress proxy stalls on large doc pages (Discord docs 474KB and even llms.txt did not complete in 25–30s). The pipeline degrades honestly (returns an uncertainty-flagged guide) when fetches fail. Full real-world E2E will run against the deployed Vercel URL in stage 5, where network is fast.
 
+- **GitHub guide written:** content/guides/github.json (Easy, 8 steps, 9 blockers, 16 sources, managedOAuth "unknown", all evidence "sourced", 7 uncertainty notes). All four guides validated as JSON and the production build passes with all four guide pages prerendered (5 Dec 2026).
+
+## Stage 5 progress (5 Dec 2026)
+- README.md written (setup, key decisions, honest live-generation limitation). Live-link line pending deploy.
+- GitHub repo created and pushed: https://github.com/Mango1504/oauth-setup-guides (public, main). Commits authored as Rishabh Dubey.
+- End-to-end test run against the local production build with two unfamiliar apps:
+  - Discord (discord.com/developers/docs/topics/oauth2): fetches stall through this sandbox's egress proxy; pipeline returned an honest uncertainty-flagged guide (no endpoints found, no timelines invented, "could not fetch" notes). Correct degradation.
+  - Twitch (dev.twitch.tv/docs/authentication/): fetches completed (4 sources incl. llms.txt); extracted console-registration, scopes, and review steps + a sourced rate-limit blocker. Endpoint URLs are not present in the fetched HTML (verified by direct fetch — docs render them client-side), so the guide correctly reports them as not found rather than guessing. Fixed a snippet word-boundary cosmetic bug found by this test.
+  - The same test must be re-run against the deployed URL once live (Vercel network won't have the sandbox proxy problem).
+- **DEPLOY BLOCKED:** Vercel connector token lacks access to team scope "rishab-dubey-s-projects" (team_CeQJbs39QdbDqoMevNRRSqEp). create_deployment returns 403 "You must re-authenticate to this scope"; the suggested authorize_team_access tool has no reviewed permission binding in this connector; authorize-url refuses because the connector is already connected. Only Rishabh can clear this: disconnect + reconnect the Vercel connector via Muse's consent screen (granting team access), or approve team access if prompted. After that, one create_deployment call (gitSource Mango1504/oauth-setup-guides@main, target production) completes stage 5b. I did not disconnect his connector myself.
+- Submission PDF (stage 6) waits on the deploy so it carries the real live link.
+
 ## Verified vs uncertain
-_(filled in during build)_
+- Verified against provider docs (all four guides, every step/blocker labelled "sourced" with URLs; research notes in research/).
+- Live-generation pipeline verified end-to-end locally (fixture + Twitch real docs; Discord degradation honest).
+- Uncertain items are carried in each guide's uncertaintyNotes (setup minutes, CASA cost, grandfathering, Pipedrive review timeline, etc.) — never stated as fact.
+- Not yet verified: deployed-URL behaviour (blocked on Vercel authorization above).
 
 ## Blockers
-_(none yet)_
+- Vercel deploy: needs Rishabh to re-authorize the Vercel connector with team access (see Stage 5 progress). Everything else is done or waiting only on that.

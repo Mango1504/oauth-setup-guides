@@ -189,8 +189,17 @@ function sentencesAround(text: string, pattern: RegExp, max = 3): string[] {
   let match: RegExpExecArray | null;
   const re = new RegExp(pattern.source, "gi");
   while ((match = re.exec(lower)) !== null && out.length < max) {
-    const start = Math.max(0, match.index - 140);
-    const end = Math.min(text.length, match.index + 220);
+    let start = Math.max(0, match.index - 140);
+    let end = Math.min(text.length, match.index + 220);
+    // Snap to word boundaries so snippets don't start/end mid-word.
+    if (start > 0) {
+      const sp = text.indexOf(" ", start);
+      if (sp !== -1 && sp < match.index) start = sp + 1;
+    }
+    if (end < text.length) {
+      const sp = text.lastIndexOf(" ", end);
+      if (sp > match.index) end = sp;
+    }
     const snippet = text.slice(start, end).trim();
     if (snippet && !out.includes(snippet)) out.push(snippet);
   }
