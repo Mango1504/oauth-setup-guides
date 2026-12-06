@@ -7,7 +7,7 @@ approval takes, the exact decision points (scopes, redirect URIs, consent screen
 verification), what an agent can do for you, what only you can do, and the sources
 behind every claim.
 
-**Live experience:** _(added after deploy)_
+**Live experience:** http://141.148.197.248:3100
 **Source:** this repo.
 
 ## What's here
@@ -29,7 +29,7 @@ Chosen to contrast the cases a developer actually meets:
 | GitHub | Easy | Self-serve registration, no approval queue for plain OAuth use — but per-organization owner approval is a hidden B2B gate. |
 | Google | Hard | The long pole: brand verification, sensitive/restricted scope review, annual CASA reassessment. Google publishes its own timelines (2–3 business days → 6 weeks depending on scope class). |
 | Slack | Hard | Approval tiers with real consequences: commercially distributed non-Marketplace apps get throttled history endpoints (1 req/min vs 50+/min); Marketplace approval needs 10+ active workspaces first. |
-| Pipedrive | Hard | The bring-your-own-app case: Composio-managed OAuth is not available for Pipedrive, so every developer must register their own app — irreversible Public/Private choice, sandbox gate, Marketplace review with no published timeline. |
+| Microsoft Excel | Medium | The bring-your-own-app case: Excel has a Composio-managed app, but your own Entra ID registration buys dedicated rate limits, your name on the consent screen, and custom scopes — at the cost of per-tenant admin consent, publisher verification for multitenant apps, and a client secret that expires within 24 months. |
 
 Every claim in these guides was verified against the provider's own documentation
 (and Composio's toolkit docs for managed-OAuth status). The raw research notes,
